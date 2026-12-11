@@ -52,6 +52,7 @@ fn table(el: &Element, rcx: &mut RenderCx) -> AnyElement {
                 .py_1()
                 .text_sm()
                 .font_weight(gpui::FontWeight::SEMIBOLD)
+                .text_color(gpui::rgb(0xe8ecf4))
                 .child(label.clone()),
         );
     }

@@ -162,6 +162,8 @@ impl Render for DemoView {
             .flex()
             .flex_col()
             .size_full()
+            .bg(gpui::rgb(0x11141f))
+            .text_color(gpui::rgb(0xe8ecf4))
             .child(div().flex().flex_row().flex_1().child(sidebar).child(div().flex_1().child(self.openui.clone())))
             .child(status)
     }

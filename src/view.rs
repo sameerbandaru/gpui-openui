@@ -260,6 +260,7 @@ impl Render for OpenUiView {
         let mut page = div()
             .id("openui-scroll")
             .size_full()
+            .bg(gpui::rgb(0x161a26))
             .overflow_y_scroll()
             .flex()
             .flex_col()

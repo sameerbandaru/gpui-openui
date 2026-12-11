@@ -524,6 +524,7 @@ impl Render for ChatView {
             .flex()
             .flex_col()
             .size_full()
+            .bg(gpui::rgb(0x11141f))
             .child(
                 div()
                     .flex()
