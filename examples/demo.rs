@@ -13,6 +13,9 @@ use gpui_component::Root;
 use gpui_openui::{ActionEvent, OpenUiView, ToolError, Tools};
 use openui_lang::Value;
 
+#[path = "common.rs"]
+mod common;
+
 const FIXTURES: &[(&str, &str)] = &[
     (
         "dashboard.oui",
@@ -165,8 +168,11 @@ impl Render for DemoView {
 }
 
 fn main() {
-    gpui_openui::application().run(|cx: &mut App| {
-        gpui_component::init(cx);
+    gpui_openui::application()
+        .with_assets(gpui_kit_assets::AllAssets)
+        .run(|cx: &mut App| {
+            cx.set_http_client(std::sync::Arc::new(common::UreqClient));
+            gpui_component::init(cx);
         cx.open_window(
             gpui::WindowOptions {
                 window_bounds: Some(gpui::WindowBounds::Windowed(gpui::Bounds {

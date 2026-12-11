@@ -74,6 +74,16 @@ impl OpenUiView {
         &self.library
     }
 
+    pub fn runtime(&self) -> &openui_lang::runtime::Runtime {
+        &self.runtime
+    }
+
+    /// Problems found in the current program (schema/eval), newest first
+    /// as reported by the runtime.
+    pub fn problems(&self) -> Vec<openui_lang::Problem> {
+        self.runtime.problems()
+    }
+
     pub fn registry(&self) -> &Arc<Registry> {
         &self.registry
     }

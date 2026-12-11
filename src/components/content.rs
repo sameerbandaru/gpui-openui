@@ -5,7 +5,7 @@
 //! alt text (and src below the fold of the demo) is the honest MVP. The
 //! chat/demo example installs the client next milestone.
 
-use gpui::{div, AnyElement, IntoElement, ParentElement, Styled};
+use gpui::{div, AnyElement, IntoElement, ParentElement, Styled, StyledImage};
 
 use crate::components::{flex_container, BORDER, CARD_BG, CARD_BG_SUNK, TEXT_MAIN, TEXT_MUTED};
 use crate::props::Props;
@@ -205,6 +205,40 @@ fn code_block(el: &Element, _rcx: &mut RenderCx) -> AnyElement {
 }
 
 fn image_frame(alt: &str, src: Option<&str>) -> gpui::Div {
+    // Remote images load through the host's HTTP client (installed by the
+    // demo/chat examples); anything else shows the labelled frame.
+    if let Some(src) = src.filter(|s| s.starts_with("http://") || s.starts_with("https://")) {
+        return div()
+            .relative()
+            .h(gpui::px(180.0))
+            .w_full()
+            .rounded_lg()
+            .border_1()
+            .border_color(gpui::rgb(BORDER))
+            .bg(gpui::rgb(CARD_BG_SUNK))
+            .overflow_hidden()
+            .child(
+                gpui::img(src.to_string())
+                    .absolute()
+                    .inset_0()
+                    .w_full()
+                    .h_full()
+                    .object_fit(gpui::ObjectFit::Cover),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .bottom_2()
+                    .left_2()
+                    .px_2()
+                    .py_0()
+                    .rounded_md()
+                    .bg(gpui::hsla(0.0, 0.0, 0.0, 0.55))
+                    .text_xs()
+                    .text_color(gpui::rgb(TEXT_MAIN))
+                    .child(if alt.is_empty() { "Image".to_string() } else { alt.to_string() }),
+            );
+    }
     let mut col = div()
         .flex()
         .flex_col()
