@@ -1,0 +1,15 @@
+SUBMIT (link field): https://github.com/sameerbandaru/gpui-openui
+
+SUBMIT (title field): gpui-openui — OpenUI Lang, natively in GPUI (Windows-first)
+
+SUBMIT (track): 01 Renderer
+
+SUBMIT (one-line field):
+A native GPUI renderer for OpenUI Lang: all 82 standard components draw live as the model streams, on Windows/macOS/Linux, installable with a single cargo dependency - no webview, no JavaScript.
+
+Run it:
+  cargo run --example demo       # replay fixtures, click actions, watch queries land
+  cargo run --example minimal    # smallest streaming app
+  cargo run --example coverage   # 82 of 82 components render
+
+Verified on Windows: builds, streaming tests 3/3, coverage 82/82.
